@@ -27,3 +27,8 @@ At most 5 **new** screenings per hour across all users (the website's own limit)
 - Support: contact@negency.com
 
 This repository holds only the documentation and the MCP registry entry (`server.json`). The server implementation is not public.
+
+## Related
+
+- Open standard & reference implementation: https://github.com/ieyer/ai-visibility-standard
+- A2A worker adapter: https://github.com/ieyer/a2a-worker-adapter
