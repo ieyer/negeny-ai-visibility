@@ -1,34 +1,53 @@
-# Negency AI Visibility — MCP Server
+# Negency AI Visibility — free MCP server: is your brand visible to AI?
 
-Run Negency's free AI-visibility gate check from inside Muse. The connector drives the same public check the website runs at https://www.negency.com/en/audit/.
+[![MCP](https://img.shields.io/badge/MCP-streamable--http-blue.svg)](https://modelcontextprotocol.io/)
+[![No API key](https://img.shields.io/badge/API%20key-none%20required-brightgreen.svg)](#add-it-in-30-seconds)
+[![Free](https://img.shields.io/badge/price-free-yellow.svg)](#what-you-get)
 
-## Endpoint
+**Ask your AI assistant: "Is example.com visible to AI engines?" — and get a real answer, not a guess.**
 
-`https://mcp.negency.com/mcp` — Streamable HTTP (MCP). No API key, no account.
+A free, no-signup [Model Context Protocol](https://modelcontextprotocol.io/) server that runs Negency's AI-visibility gate check on any brand website: AI crawler access, server-side rendering, reachability, entity consistency, contact & trust, answerable content. Pass/fail per gate, with concrete fixes.
 
-## What the free check does — and does not do
+Endpoint: `https://mcp.negency.com/mcp` (Streamable HTTP). No API key, no account.
 
-It checks the given domain's own website against six technical-readiness gates (AI crawler access, server-side rendering, basic reachability, consistent entity identity, contact & trust, answerable content) and returns each gate's pass/fail plus suggestions. It does **not** measure how often AI engines mention the brand, promises no rankings, and gives no total score.
+## Add it in 30 seconds
 
-## Tools
+**Claude Code**
+```bash
+claude mcp add --transport http negency-ai-visibility https://mcp.negency.com/mcp
+```
 
-- `run_free_screening(domain, work_email, language="en")` — runs the check. The full Basic Readiness Report is emailed to `work_email` (free), exactly as on the website. A call usually finishes in under a minute (worst case ~2.5 minutes).
-- `get_service_pricing()` — returns the published service prices (free screening ¥0, technical check ¥199, flagship report ¥999, named monitoring ¥99/year, attribution diagnosis ¥19,800).
+**Cursor / VS Code / any MCP client** (`mcp.json`)
+```json
+{
+  "mcpServers": {
+    "negency-ai-visibility": {
+      "url": "https://mcp.negency.com/mcp"
+    }
+  }
+}
+```
+
+Then ask: *"Run the Negency AI visibility check on yourdomain.com"*
+
+## What you get
+
+- `run_free_screening(domain, work_email, language="en")` — six-gate check; the full Basic Readiness Report is emailed free, same as [the website](https://www.negency.com/en/audit/). Usually under a minute.
+- `get_service_pricing()` — published prices, no sales call required.
+
+## What it does not do (on purpose)
+
+It checks your website's readiness gates. It does **not** claim to measure how often AI engines mention your brand, promises no rankings, and gives no blended score. Outcome measurement methodology is open-sourced separately: [ai-visibility-standard](https://github.com/ieyer/ai-visibility-standard).
 
 ## Limits
 
-At most 5 **new** screenings per hour across all users (the website's own limit); results are cached per domain for 1 hour, so re-checks within the hour are free and instant. One screening runs at a time.
+Max 5 new screenings/hour across all users (the website's own limit); results cached per domain for 1 hour, so re-checks are instant. One screening at a time.
 
 ## Links
 
 - Website: https://www.negency.com
-- Privacy: https://www.negency.com/en/privacy
-- Terms: https://www.negency.com/en/terms
+- Methodology: https://github.com/ieyer/ai-visibility-standard
+- Privacy / Terms: https://www.negency.com/en/privacy · https://www.negency.com/en/terms
 - Support: contact@negency.com
 
-This repository holds only the documentation and the MCP registry entry (`server.json`). The server implementation is not public.
-
-## Related
-
-- Open standard & reference implementation: https://github.com/ieyer/ai-visibility-standard
-- A2A worker adapter: https://github.com/ieyer/a2a-worker-adapter
+This repo holds the documentation and MCP registry entry (`server.json`); the server implementation is not public. If the free check saved you a manual audit, a ⭐ star is appreciated.
