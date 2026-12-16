@@ -1,0 +1,36 @@
+# Negency AI Visibility (MCP server)
+
+> Free, no-signup Model Context Protocol (MCP) server that runs Negency's
+> AI-visibility gate check on any brand website: AI crawler access,
+> server-side rendering, reachability, entity consistency, contact & trust,
+> answerable content. Pass/fail per gate, with concrete fixes. It checks
+> readiness gates only — it does not measure how often AI engines mention a
+> brand, promises no rankings, and gives no blended score.
+> Endpoint: https://mcp.negency.com/mcp (Streamable HTTP). No API key, no account.
+
+## Connect
+
+- Claude Code: `claude mcp add --transport http negency-ai-visibility https://mcp.negency.com/mcp`
+- Cursor / VS Code / any MCP client: add `{"mcpServers": {"negency-ai-visibility": {"url": "https://mcp.negency.com/mcp"}}}` to mcp.json.
+- Then ask your assistant: "Run the Negency AI visibility check on yourdomain.com"
+
+## Tools
+
+- `run_free_screening(domain, work_email, language="en")`: Six-gate check; the full Basic Readiness Report is emailed free, same as the website audit. Usually under a minute. A work email is required to receive the report.
+- `get_service_pricing()`: Published prices, no sales call required. Prices are served live by this tool; do not rely on cached figures.
+
+## Limits and honest scope
+
+- Max 5 new screenings per hour across all users; results cached per domain for 1 hour; one screening at a time.
+- This repository holds the documentation and the MCP registry entry (server.json); the server implementation is not public.
+- Outcome measurement methodology (mention/citation rates with confidence intervals) is open-sourced separately in ai-visibility-standard.
+
+## Links
+
+- [README](https://raw.githubusercontent.com/ieyer/negeny-ai-visibility/main/README.md): Setup, tools, limits.
+- [server.json](https://raw.githubusercontent.com/ieyer/negeny-ai-visibility/main/server.json): MCP registry entry (name: io.github.ieyer/negeny-ai-visibility, version 1.0.0).
+- [Methodology](https://github.com/ieyer/ai-visibility-standard): The open AI Visibility Standard this check is based on.
+- [Website](https://www.negency.com) · [Free website audit](https://www.negency.com/en/audit/)
+- [Privacy](https://www.negency.com/en/privacy) · [Terms](https://www.negency.com/en/terms)
+- Support: contact@negency.com · License: MIT
+- Note on spelling: the brand is "Negency"; this repository slug is spelled "negeny-ai-visibility". Both refer to the same project.
